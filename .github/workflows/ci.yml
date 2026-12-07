@@ -20,10 +20,10 @@ jobs:
           node-version: 24
 
       - name: Abhängigkeiten installieren
-        run: npm install
+        run: npm ci
 
       - name: Typen prüfen (Build)
-        run: []
+        run: npm run typecheck
 
       - name: Tests ausführen
         run: npm test
