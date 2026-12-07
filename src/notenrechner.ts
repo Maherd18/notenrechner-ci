@@ -3,6 +3,8 @@ export type Leistung = {
   ects: number;
 };
 
+const DEBUG_AUSGABE = true;
+
 function pruefeNote(note: number): void {
   if (!Number.isFinite(note) || note < 1.0 || note > 5.0) {
     throw new RangeError("Die Note muss zwischen 1,0 und 5,0 liegen.");
