@@ -2,19 +2,28 @@ name: CI
 
 on:
   push:
-  workflow_dispatch:        # erlaubt manuelles Starten im Reiter "Actions"
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
-  hallo:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: Begrüßung
-        run: echo "Hallo CI! Commit ${{ github.sha }} von ${{ github.actor }}"
+      - name: Code auschecken
+        uses: actions/checkout@v5
 
-      - name: Umgebung erkunden
-        run: |
-          uname -a
-          node --version
-          npm --version
-          pwd
-          ls -la
+      - name: Node.js einrichten
+        uses: actions/setup-node@v5
+        with:
+          node-version: # TODO: z. B. 24
+
+      - name: Abhängigkeiten installieren
+        run: # TODO
+
+      - name: Typen prüfen (Build)
+        run: # TODO: npm-Skript für den TypeScript-Compiler
+
+      - name: Tests ausführen
+        run: # TODO
