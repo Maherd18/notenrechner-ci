@@ -2,3 +2,4 @@ node_modules/
 dist/
 coverage/
 testergebnisse.xml
+testergebnisse-*.xml
