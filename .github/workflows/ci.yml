@@ -17,13 +17,13 @@ jobs:
       - name: Node.js einrichten
         uses: actions/setup-node@v5
         with:
-          node-version: # TODO: z. B. 24
+          node-version: 24
 
       - name: Abhängigkeiten installieren
-        run: # TODO
+        run: npm install
 
       - name: Typen prüfen (Build)
-        run: # TODO: npm-Skript für den TypeScript-Compiler
+        run: npm run typecheck
 
       - name: Tests ausführen
-        run: # TODO
+        run: npm test
