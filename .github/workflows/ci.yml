@@ -1,1 +1,20 @@
+name: CI
 
+on:
+  push:
+  workflow_dispatch:        # erlaubt manuelles Starten im Reiter "Actions"
+
+jobs:
+  hallo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Begrüßung
+        run: echo "Hallo CI! Commit ${{ github.sha }} von ${{ github.actor }}"
+
+      - name: Umgebung erkunden
+        run: |
+          uname -a
+          node --version
+          npm --version
+          pwd
+          ls -la
